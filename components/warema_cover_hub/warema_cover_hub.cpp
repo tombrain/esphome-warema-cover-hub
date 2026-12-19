@@ -161,7 +161,12 @@ std::string WaremaCoverHub::describe_received_(const std::string &telegram) cons
       continue;
     if (!names.empty())
       names.append(", ");
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 11, 0)
+    char name[ENTITY_NAME_BUF_SIZE];
+    names.append(name, cover->write_name_to(name, sizeof(name)));
+#else
     names.append(cover->get_name().c_str());
+#endif
   }
 
   std::string description = describe_telegram(telegram);

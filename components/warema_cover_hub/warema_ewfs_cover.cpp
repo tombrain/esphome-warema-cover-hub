@@ -31,7 +31,7 @@ void WaremaCover::dump_config() {
   ESP_LOGCONFIG(TAG, "  Reverse Delay: %.1fs", this->reverse_delay_ / 1e3f);
   ESP_LOGCONFIG(TAG, "  Follow Remote: %s", YESNO(this->follow_remote_));
   for (auto *member : this->members_)
-    ESP_LOGCONFIG(TAG, "  Member: '%s'", member->get_name().c_str());
+    ESP_LOGCONFIG(TAG, "  Member: '%s'", WAREMA_LOG_NAME(member));
   ESP_LOGCONFIG(TAG, "  Command: %s", this->command_.c_str());
   ESP_LOGCONFIG(TAG, "  Devicecode 1: %s", this->devicecode1_.c_str());
   ESP_LOGCONFIG(TAG, "  Devicecode 2: %s", this->devicecode2_.c_str());
@@ -77,7 +77,7 @@ void WaremaCover::loop() {
     if (this->has_built_in_endstop_ &&
         (this->target_position_ == COVER_OPEN || this->target_position_ == COVER_CLOSED)) {
       // Don't send STOP, the cover stops by itself.
-      ESP_LOGD(TAG, "'%s' reached %.0f%% (end position)", this->get_name().c_str(), this->position * 100.0f);
+      ESP_LOGD(TAG, "'%s' reached %.0f%% (end position)", WAREMA_LOG_NAME(this), this->position * 100.0f);
       this->current_operation = COVER_OPERATION_IDLE;
     } else {
       this->start_direction_(COVER_OPERATION_IDLE);
@@ -158,7 +158,7 @@ void WaremaCover::start_direction_(CoverOperation dir) {
 
   if (dir != COVER_OPERATION_IDLE && this->current_operation != COVER_OPERATION_IDLE) {
     // The receiver would only stop on the opposite command, so stop first
-    ESP_LOGD(TAG, "'%s' reversing, stopping first", this->get_name().c_str());
+    ESP_LOGD(TAG, "'%s' reversing, stopping first", WAREMA_LOG_NAME(this));
     this->start_direction_(COVER_OPERATION_IDLE);
     this->reverse_direction_ = dir;
     this->reverse_stop_telegram_ = this->build_telegram_(CommandType::STOP);
@@ -170,16 +170,16 @@ void WaremaCover::start_direction_(CoverOperation dir) {
   this->recompute_position_();
   switch (dir) {
     case COVER_OPERATION_IDLE:
-      ESP_LOGD(TAG, "'%s' stopping at %.0f%%", this->get_name().c_str(), this->position * 100.0f);
+      ESP_LOGD(TAG, "'%s' stopping at %.0f%%", WAREMA_LOG_NAME(this), this->position * 100.0f);
       this->parent_->send_command(this->build_telegram_(CommandType::STOP));
       break;
     case COVER_OPERATION_OPENING:
-      ESP_LOGD(TAG, "'%s' opening from %.0f%% to %.0f%%", this->get_name().c_str(), this->position * 100.0f,
+      ESP_LOGD(TAG, "'%s' opening from %.0f%% to %.0f%%", WAREMA_LOG_NAME(this), this->position * 100.0f,
                this->target_position_ * 100.0f);
       this->parent_->send_command(this->build_telegram_(CommandType::OPEN));
       break;
     case COVER_OPERATION_CLOSING:
-      ESP_LOGD(TAG, "'%s' closing from %.0f%% to %.0f%%", this->get_name().c_str(), this->position * 100.0f,
+      ESP_LOGD(TAG, "'%s' closing from %.0f%% to %.0f%%", WAREMA_LOG_NAME(this), this->position * 100.0f,
                this->target_position_ * 100.0f);
       this->parent_->send_command(this->build_telegram_(CommandType::CLOSE));
       break;
@@ -232,7 +232,7 @@ void WaremaCover::follow_command(CommandType type) {
     return;
 
   this->recompute_position_();
-  ESP_LOGD(TAG, "'%s' follows %s from elsewhere at %.0f%%", this->get_name().c_str(), command_type_to_str(type),
+  ESP_LOGD(TAG, "'%s' follows %s from elsewhere at %.0f%%", WAREMA_LOG_NAME(this), command_type_to_str(type),
            this->position * 100.0f);
   if (next != COVER_OPERATION_IDLE) {
     this->target_position_ = next == COVER_OPERATION_OPENING ? COVER_OPEN : COVER_CLOSED;

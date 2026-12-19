@@ -7,9 +7,19 @@
 #include "esphome/core/automation.h"
 #include "esphome/core/component.h"
 #include "esphome/core/helpers.h"
+#include "esphome/core/log.h"
+#include "esphome/core/version.h"
 #include "esphome/components/remote_base/remote_base.h"
 
 #include "warema_protocol.h"
+
+// Entity name as "%s" log argument. get_name() is deprecated since ESPHome 2026.11.0,
+// get_log_name() does not exist before.
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 11, 0)
+#define WAREMA_LOG_NAME(entity) LOG_STR_ARG((entity)->get_log_name())
+#else
+#define WAREMA_LOG_NAME(entity) ((entity)->get_name().c_str())
+#endif
 
 namespace esphome {
 namespace warema_cover_hub {

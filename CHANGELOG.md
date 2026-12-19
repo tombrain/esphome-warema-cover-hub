@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Compiles with ESPHome 2026.12 again: received timings are now a `std::span`
   (`RawTimingsView`) instead of a `std::vector`. Older ESPHome versions still work.
+- No deprecation warnings for `get_name()` with ESPHome 2026.11 and newer, which will remove
+  it in 2027.5. Log messages use `get_log_name()` there.
 
 ## [1.5.2] - 2026-10-28
 
