@@ -166,13 +166,14 @@ std::vector<int32_t> encode_telegram(const std::string &telegram) {
 // Inverse of encode_telegram(): splits the pulses into half bits and decodes them between
 // the syncs. A sync merges with an adjacent half bit of the same level: the end of a '1'
 // before it and the start of a '0' after it.
-std::vector<std::string> decode_telegrams(const std::vector<int32_t> &timings) {
+std::vector<std::string> decode_telegrams(const int32_t *timings, size_t count) {
   std::vector<std::string> telegrams;
   std::vector<std::string> segments;  // bits between two syncs
   std::string halves;                 // half bits of the current segment, 'H' or 'L'
   bool synced = false;
 
-  for (int32_t t : timings) {
+  for (size_t i = 0; i < count; i++) {
+    const int32_t t = timings[i];
     const bool high = t > 0;
     int32_t length = std::abs(t);
 

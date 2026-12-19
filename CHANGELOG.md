@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Compiles with ESPHome 2026.12 again: received timings are now a `std::span`
+  (`RawTimingsView`) instead of a `std::vector`. Older ESPHome versions still work.
+
 ## [1.5.2] - 2026-10-28
 
 ### Changed

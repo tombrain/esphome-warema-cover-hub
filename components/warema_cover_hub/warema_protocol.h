@@ -49,7 +49,10 @@ std::string describe_telegram(const std::string &telegram);
 std::vector<int32_t> encode_telegram(const std::string &telegram);
 
 /// Finds all complete telegrams in raw timings.
-std::vector<std::string> decode_telegrams(const std::vector<int32_t> &timings);
+std::vector<std::string> decode_telegrams(const int32_t *timings, size_t count);
+inline std::vector<std::string> decode_telegrams(const std::vector<int32_t> &timings) {
+  return decode_telegrams(timings.data(), timings.size());
+}
 
 /// True if both telegrams address the same receiver (same command and device codes).
 bool same_receiver(const std::string &a, const std::string &b);

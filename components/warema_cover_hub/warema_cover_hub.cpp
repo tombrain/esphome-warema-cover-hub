@@ -107,7 +107,9 @@ bool WaremaCoverHub::on_receive(remote_base::RemoteReceiveData data) {
   if (!this->queue_.empty() || millis() - this->last_transmit_time_ < this->busy_time_ + RECEIVE_HOLDOFF_MS)
     return false;
 
-  const auto telegrams = decode_telegrams(data.get_raw_data());
+  // std::vector in older ESPHome versions, std::span (RawTimingsView) in newer ones
+  const auto &raw = data.get_raw_data();
+  const auto telegrams = decode_telegrams(raw.data(), raw.size());
   for (const auto &telegram : telegrams)
     this->handle_telegram_(telegram);
   return !telegrams.empty();
