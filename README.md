@@ -47,6 +47,8 @@ external_components:
 
 Pin a release tag (`@v1.5.2`). Without it, ESPHome follows the `main` branch.
 
+Requires ESPHome 2026.9 or newer, tested with 2026.9.1 and 2026.12.1.
+
 ## Configuration
 
 ```yaml

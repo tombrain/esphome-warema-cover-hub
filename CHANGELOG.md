@@ -12,6 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`RawTimingsView`) instead of a `std::vector`. Older ESPHome versions still work.
 - No deprecation warnings for `get_name()` with ESPHome 2026.11 and newer, which will remove
   it in 2027.5. Log messages use `get_log_name()` there.
+- `receiver_id` works with ESPHome before 2026.10 again, which has no
+  `remote_base.add_listener()` yet (#1).
+
+### Changed
+
+- README: required ESPHome version (2026.9 or newer) and the tested versions.
 
 ## [1.5.2] - 2026-10-28
 

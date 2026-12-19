@@ -84,7 +84,11 @@ async def to_code(config):
         cg.add(var.set_transmitter(transmitter))
     if CONF_RECEIVER_ID in config:
         receiver = await cg.get_variable(config[CONF_RECEIVER_ID])
-        remote_base.add_listener(receiver, var)
+        # add_listener() reserves a listener slot since ESPHome 2026.10.0, it does not exist before
+        if hasattr(remote_base, "add_listener"):
+            remote_base.add_listener(receiver, var)
+        else:
+            cg.add(receiver.register_listener(var))
         cg.add(var.set_has_receiver(True))
     cg.add(var.set_number_of_transmissions(config[CONF_NUMBER_OF_TRANSMISSIONS]))
 
