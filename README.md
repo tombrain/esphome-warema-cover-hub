@@ -47,6 +47,7 @@ external_components:
 
 Pin a release tag (`@v1.5.3`). Without it, ESPHome follows the `main` branch.
 
+<!-- Keep in sync with the oldest ESPHome version in .github/workflows/ci.yml -->
 Requires ESPHome 2026.9 or newer, tested with 2026.9.1 and 2026.12.1.
 
 ## Configuration

@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CI builds with the oldest supported ESPHome version (2026.9.1), the current release and the
+  beta, daily instead of weekly. Warnings and errors of the component show up as annotations
+  on the run.
+
 ## [1.5.3] - 2026-12-19
 
 ### Fixed

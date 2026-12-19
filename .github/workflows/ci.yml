@@ -7,8 +7,8 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # Weekly, to catch breaking changes in new ESPHome releases
-    - cron: "0 4 * * 1"
+    # Daily, to catch breaking changes in ESPHome betas before they are released
+    - cron: "0 4 * * *"
 
 jobs:
   lint:
@@ -39,6 +39,8 @@ jobs:
       fail-fast: false
       matrix:
         test: [esp32-idf, esp8266-ard, sniffer-esp8266-ard]
+        # Oldest supported version (keep in sync with the READMEs), current release, next release
+        esphome: ["2026.9.1", stable, beta]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -47,8 +49,23 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ~/.platformio
-          key: platformio-${{ matrix.test }}-${{ github.run_id }}
-          restore-keys: platformio-${{ matrix.test }}-
-      - run: pip install esphome
+          key: platformio-${{ matrix.test }}-${{ matrix.esphome }}-${{ github.run_id }}
+          restore-keys: platformio-${{ matrix.test }}-${{ matrix.esphome }}-
+      - run: |
+          case "${{ matrix.esphome }}" in
+            stable) pip install esphome ;;
+            beta) pip install --pre esphome ;;  # the current release while there is no beta
+            *) pip install "esphome==${{ matrix.esphome }}" ;;
+          esac
       - run: esphome version
-      - run: esphome compile tests/test.${{ matrix.test }}.yaml
+      - run: |
+          set -o pipefail
+          esphome compile tests/test.${{ matrix.test }}.yaml 2>&1 | tee compile.log
+      # Warnings do not fail the build, so show the ones of the component on the run
+      - name: Annotate warnings and errors of the component
+        if: always()
+        run: >-
+          grep -oE 'components/warema_cover_hub/[^:]+:[0-9]+:[0-9]+: (warning|error): .*' compile.log
+          | sort -u
+          | sed -E 's/^([^:]+):([0-9]+):([0-9]+): (warning|error): (.*)$/::\4 file=\1,line=\2,col=\3::\5/'
+          || true

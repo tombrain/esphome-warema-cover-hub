@@ -49,6 +49,7 @@ external_components:
 
 Gib einen Release-Tag an (`@v1.5.3`). Ohne Tag folgt ESPHome dem Branch `main`.
 
+<!-- Synchron halten mit der ältesten ESPHome-Version in .github/workflows/ci.yml -->
 Benötigt ESPHome 2026.9 oder neuer, getestet mit 2026.9.1 und 2026.12.1.
 
 ## Konfiguration
