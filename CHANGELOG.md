@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-19
+
 ### Fixed
 
 - Compiles with ESPHome 2026.12 again: received timings are now a `std::span`
@@ -164,7 +166,8 @@ First release as an ESPHome external component.
 
 First tagged version, before the restructuring.
 
-[Unreleased]: https://github.com/tombrain/esphome-warema-cover-hub/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/tombrain/esphome-warema-cover-hub/compare/v1.5.3...HEAD
+[1.5.3]: https://github.com/tombrain/esphome-warema-cover-hub/compare/v1.5.2...v1.5.3
 [1.5.2]: https://github.com/tombrain/esphome-warema-cover-hub/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/tombrain/esphome-warema-cover-hub/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/tombrain/esphome-warema-cover-hub/compare/v1.4.0...v1.5.0

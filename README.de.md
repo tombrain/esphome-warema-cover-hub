@@ -43,11 +43,11 @@ deshalb weicht sie ab, wenn ein Rollladen mit der Original-Fernbedienung bewegt 
 
 ```yaml
 external_components:
-  - source: github://tombrain/esphome-warema-cover-hub@v1.5.2
+  - source: github://tombrain/esphome-warema-cover-hub@v1.5.3
     components: [warema_cover_hub]
 ```
 
-Gib einen Release-Tag an (`@v1.5.2`). Ohne Tag folgt ESPHome dem Branch `main`.
+Gib einen Release-Tag an (`@v1.5.3`). Ohne Tag folgt ESPHome dem Branch `main`.
 
 Benötigt ESPHome 2026.9 oder neuer, getestet mit 2026.9.1 und 2026.12.1.
 
